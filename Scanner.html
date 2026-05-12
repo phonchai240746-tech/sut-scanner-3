@@ -1,0 +1,84 @@
+<!-- Scanner.html — Mobile QR Scanner UI -->
+<div class="scanner-app">
+  <!-- HEADER -->
+  <header class="scanner-header">
+    <div class="sh-left">
+      <span class="sh-logo">📱</span>
+      <div>
+        <div class="sh-title">SUT Hospital Scanner</div>
+        <div class="sh-sub">สแกน QR Code ติดตามรถ</div>
+      </div>
+    </div>
+    <div class="sh-right">
+      <div class="status-badge" id="scannerStatus">
+        <span class="status-dot loading"></span>
+        <span class="status-text">โหลด...</span>
+      </div>
+      <a class="sh-link" href="?page=dashboard">📊</a>
+    </div>
+  </header>
+
+  <!-- VEHICLE SELECT -->
+  <div class="scanner-section">
+    <label class="sc-label">🚛 เลือกรถ</label>
+    <select id="vehicleSelect" class="sc-select" onchange="onVehicleSelected()">
+      <option value="">-- เลือกรถ --</option>
+    </select>
+  </div>
+
+  <!-- VEHICLE INFO CARD -->
+  <div class="scanner-card" id="vehicleInfoCard" style="display:none;">
+    <div class="sc-row"><span>รหัส</span><span id="scVehicleID">-</span></div>
+    <div class="sc-row"><span>ชื่อ</span><span id="scVehicleName">-</span></div>
+    <div class="sc-row"><span>ประเภท</span><span id="scVehicleType">-</span></div>
+    <div class="sc-row"><span>ความจุ</span><span id="scCapacity">-</span></div>
+    <div class="sc-row"><span>โหลดปัจจุบัน</span><span id="scCurrentLoad">-</span></div>
+    <div class="sc-row"><span>ว่าง</span><span id="scAvailable">-</span></div>
+    <div class="sc-divider"></div>
+    <div class="sc-row"><span>อาคาร</span><span id="scBuilding">-</span></div>
+    <div class="sc-row"><span>ชั้น / ห้อง / ลิฟต์</span><span id="scFloorRoom">-</span></div>
+  </div>
+
+  <!-- CAMERA -->
+  <div class="scanner-section" id="cameraSection" style="display:none;">
+    <div class="sc-label">📷 กล้อง</div>
+    <div id="qr-reader" class="qr-reader-box"></div>
+    <div class="sc-btn-row">
+      <button class="sc-btn sc-btn-green" id="btnStartCam" onclick="startQrScanner()">▶ เปิดกล้อง</button>
+      <button class="sc-btn sc-btn-red" id="btnStopCam" onclick="stopQrScanner()" style="display:none;">⏹
+        หยุดกล้อง</button>
+    </div>
+  </div>
+
+  <!-- MANUAL INPUT -->
+  <div class="scanner-section" id="manualSection" style="display:none;">
+    <div class="sc-label">⌨️ พิมพ์ QRCodeID</div>
+    <div class="sc-input-row">
+      <input type="text" id="manualQRInput" class="sc-input" placeholder="เช่น QR-LOC-001">
+      <button class="sc-btn sc-btn-blue" onclick="submitManualQRCode()">📤 ส่ง</button>
+    </div>
+  </div>
+
+  <!-- SCAN RESULT -->
+  <div class="scanner-card" id="scanResultCard" style="display:none;">
+    <div class="sc-result-header" id="scanResultHeader">✅ บันทึกสำเร็จ</div>
+    <div class="sc-row"><span>QR Code</span><span id="resQRCode">-</span></div>
+    <div class="sc-row"><span>อาคาร</span><span id="resBuilding">-</span></div>
+    <div class="sc-row"><span>ชั้น</span><span id="resFloor">-</span></div>
+    <div class="sc-row"><span>ห้อง</span><span id="resRoom">-</span></div>
+    <div class="sc-row"><span>ลิฟต์</span><span id="resElevator">-</span></div>
+    <div class="sc-row"><span>Lat</span><span id="resLat">-</span></div>
+    <div class="sc-row"><span>Lng</span><span id="resLng">-</span></div>
+    <div class="sc-row"><span>รถ</span><span id="resVehicle">-</span></div>
+    <div class="sc-row"><span>เวลา</span><span id="resTime">-</span></div>
+    <div class="sc-dest-box" id="destBox" style="display:none;">
+      🎯 ถึงเป้าหมายแล้ว!
+    </div>
+  </div>
+
+  <!-- LOADING OVERLAY -->
+  <div class="scanner-loading" id="scannerLoading" style="display:none;">
+    <div class="sl-spinner"></div>
+    <div>กำลังบันทึก...</div>
+  </div>
+</div>
